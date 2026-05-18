@@ -2,19 +2,24 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Linkedin, Instagram, Facebook, MapPin, Mail, Phone } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
+import { useT } from '../translations';
+import { useLanguage } from '../contexts/LanguageContext';
+import { NAV_KEYS } from '../mock/data';
 
 const LOGO_URL = 'https://customer-assets.emergentagent.com/job_tianb-preview/artifacts/9q0s5n3s_Picture1.png';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
+  const t = useT();
+  const { toggle } = useLanguage();
 
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email) {
-      toast({ title: 'Courriel requis', description: 'Veuillez entrer votre adresse courriel.' });
+      toast({ title: t('email'), description: t('footerEmail') });
       return;
     }
-    toast({ title: 'Merci !', description: 'Votre inscription à notre infolettre a bien été reçue.' });
+    toast({ title: t('thankYou'), description: t('footerSubscribeText') });
     setEmail('');
   };
 
@@ -25,38 +30,34 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link to="/" className="inline-block mb-5 bg-white rounded-2xl p-4 shadow-lg hover:shadow-xl transition-shadow">
-              <img src={LOGO_URL} alt="REDA-NB · Réseau des Entrepreneurs de la Diaspora Africaine du Nouveau-Brunswick" className="h-20 w-auto object-contain" />
+              <img src={LOGO_URL} alt="REDA-NB" className="h-20 w-auto object-contain" />
             </Link>
             <p className="text-sm text-white/85 leading-relaxed mb-5">
-              Réseau des Entrepreneurs de la Diaspora Africaine du Nouveau-Brunswick.
+              {t('footerTagline')}
             </p>
-            <p className="text-sm text-white/70 mb-5">© 2026 REDA-NB INC. Tous droits réservés.</p>
+            <p className="text-sm text-white/70 mb-5">{t('footerRights')}</p>
             <div className="flex flex-wrap gap-3 text-xs">
-              <Link to="/privacy" className="hover:underline">Confidentialité</Link>
+              <Link to="/privacy" className="hover:underline">{t('footerPrivacy')}</Link>
               <span className="text-white/40">|</span>
-              <Link to="/terms" className="hover:underline">Conditions</Link>
+              <Link to="/terms" className="hover:underline">{t('footerTerms')}</Link>
               <span className="text-white/40">|</span>
-              <button className="hover:underline">English</button>
+              <button onClick={toggle} className="hover:underline">{t('langSwitch')}</button>
             </div>
           </div>
 
           {/* Quick links */}
           <div>
-            <h4 className="text-lg font-bold mb-5 text-[#D4A017]">Navigation</h4>
+            <h4 className="text-lg font-bold mb-5 text-[#D4A017]">{t('footerNav')}</h4>
             <ul className="space-y-3 text-[15px]">
-              <li><Link to="/about" className="hover:text-[#D4A017] transition-colors">À propos</Link></li>
-              <li><Link to="/membership" className="hover:text-[#D4A017] transition-colors">Adhésion</Link></li>
-              <li><Link to="/training" className="hover:text-[#D4A017] transition-colors">Programmes</Link></li>
-              <li><Link to="/events" className="hover:text-[#D4A017] transition-colors">Événements</Link></li>
-              <li><Link to="/publications" className="hover:text-[#D4A017] transition-colors">Actualités</Link></li>
-              <li><Link to="/staff" className="hover:text-[#D4A017] transition-colors">Équipe</Link></li>
-              <li><Link to="/contact" className="hover:text-[#D4A017] transition-colors">Contact</Link></li>
+              {NAV_KEYS.map((n) => (
+                <li key={n.labelKey}><Link to={n.path} className="hover:text-[#D4A017] transition-colors">{t(n.labelKey)}</Link></li>
+              ))}
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="text-lg font-bold mb-5 text-[#D4A017]">Nous joindre</h4>
+            <h4 className="text-lg font-bold mb-5 text-[#D4A017]">{t('footerContact')}</h4>
             <div className="space-y-3 text-[15px]">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5 text-[#D4A017]" />
@@ -78,32 +79,31 @@ const Footer = () => {
 
           {/* Subscribe */}
           <div>
-            <h4 className="text-lg font-bold mb-5 text-[#D4A017]">Restez informé</h4>
-            <p className="text-sm text-white/85 mb-5">Recevez nos dernières nouvelles, opportunités et événements.</p>
+            <h4 className="text-lg font-bold mb-5 text-[#D4A017]">{t('footerSubscribe')}</h4>
+            <p className="text-sm text-white/85 mb-5">{t('footerSubscribeText')}</p>
             <form onSubmit={handleSubscribe} className="space-y-3">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Votre courriel"
+                placeholder={t('footerEmail')}
                 className="w-full px-4 py-3 rounded-full bg-white/10 border border-white/30 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-[#D4A017]"
               />
               <button
                 type="submit"
                 className="w-full px-6 py-3 rounded-full bg-[#D4A017] text-[#1A1A1A] font-semibold hover:bg-[#B8860B] hover:text-white transition-colors"
               >
-                S'abonner
+                {t('footerSubscribeBtn')}
               </button>
             </form>
           </div>
         </div>
       </div>
 
-      {/* Bottom strip */}
       <div className="border-t border-white/10">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-white/70">
-          <p>Organisme à but non lucratif constitué en vertu de la Loi sur les compagnies du Nouveau-Brunswick (c. C-13).</p>
-          <p>Servant le NB & les pays francophones d'Afrique</p>
+          <p>{t('footerLegal')}</p>
+          <p>{t('footerServing')}</p>
         </div>
       </div>
     </footer>
