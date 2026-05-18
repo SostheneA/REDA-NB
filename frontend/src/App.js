@@ -20,7 +20,7 @@ const API = `${BACKEND_URL}/api`;
 function App() {
   useEffect(() => {
     axios.get(`${API}/`).catch(() => {});
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <LanguageProvider>

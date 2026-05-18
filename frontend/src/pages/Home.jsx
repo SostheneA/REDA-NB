@@ -17,7 +17,7 @@ const Home = () => {
   useEffect(() => {
     const tm = setInterval(() => setSlideIdx((s) => (s + 1) % HERO_SLIDES.length), 6500);
     return () => clearInterval(tm);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const slide = HERO_SLIDES[slideIdx];
   const filteredArticles = activeCat === 'catAll' ? ARTICLES : ARTICLES.filter(a => {
@@ -31,7 +31,7 @@ const Home = () => {
       <section className="relative bg-[#1565C0] overflow-hidden">
         <div className="absolute inset-0">
           {HERO_SLIDES.map((s, i) => (
-            <div key={i} className={`absolute inset-0 transition-opacity duration-1000 ${i === slideIdx ? 'opacity-100' : 'opacity-0'}`}>
+            <div key={s.id} className={`absolute inset-0 transition-opacity duration-1000 ${i === slideIdx ? 'opacity-100' : 'opacity-0'}`}>
               <img src={s.image} alt="" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0a3a82]/95 via-[#1565C0]/85 to-[#1565C0]/55" />
             </div>
@@ -61,8 +61,8 @@ const Home = () => {
               <ChevronRight className="w-5 h-5" />
             </button>
             <div className="flex gap-2 ml-4">
-              {HERO_SLIDES.map((_, i) => (
-                <button key={i} onClick={() => setSlideIdx(i)} className={`h-1.5 rounded-full transition-all ${i === slideIdx ? 'w-10 bg-white' : 'w-6 bg-white/40'}`} />
+              {HERO_SLIDES.map((s, i) => (
+                <button key={s.id} onClick={() => setSlideIdx(i)} className={`h-1.5 rounded-full transition-all ${i === slideIdx ? 'w-10 bg-white' : 'w-6 bg-white/40'}`} />
               ))}
             </div>
           </div>
@@ -74,8 +74,8 @@ const Home = () => {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-14 max-w-4xl">{t('homeQuickTitle')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {QUICK_LINKS.map((q, i) => (
-              <Link key={i} to={q.path} className="group flex flex-col p-7 border-2 border-[#1565C0]/20 rounded-2xl hover:border-[#1565C0] hover:shadow-xl transition-all bg-white">
+            {QUICK_LINKS.map((q) => (
+              <Link key={q.titleKey} to={q.path} className="group flex flex-col p-7 border-2 border-[#1565C0]/20 rounded-2xl hover:border-[#1565C0] hover:shadow-xl transition-all bg-white">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{t(q.titleKey)}</h3>
                 <p className="text-gray-600 text-[15px] leading-relaxed mb-6 flex-1">{t(q.descKey)}</p>
                 <div className="inline-flex items-center gap-1.5 text-[#1565C0] font-semibold group-hover:gap-2.5 transition-all">
@@ -103,10 +103,10 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {BENEFITS.map((b, i) => {
+            {BENEFITS.map((b) => {
               const Icon = iconMap[b.icon];
               return (
-                <div key={i} className="bg-[#0d4a9e]/80 backdrop-blur border border-white/15 rounded-2xl p-7 hover:bg-[#0d4a9e] transition-colors">
+                <div key={b.titleKey} className="bg-[#0d4a9e]/80 backdrop-blur border border-white/15 rounded-2xl p-7 hover:bg-[#0d4a9e] transition-colors">
                   <Icon className="w-9 h-9 text-[#D4A017] mb-4" strokeWidth={1.5} />
                   <h3 className="text-xl font-bold text-white mb-3">{t(b.titleKey)}</h3>
                   <p className="text-white/90 text-[15px] leading-relaxed">{t(b.descKey)}</p>

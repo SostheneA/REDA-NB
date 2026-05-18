@@ -22,8 +22,8 @@ const Staff = () => {
       <section className="py-20 lg:py-28 bg-white">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {STAFF.map((s, i) => (
-              <div key={i} className="group bg-[#E3F2FD] rounded-3xl overflow-hidden hover:shadow-xl transition-all">
+            {STAFF.map((s) => (
+              <div key={s.id} className="group bg-[#E3F2FD] rounded-3xl overflow-hidden hover:shadow-xl transition-all">
                 <div className="aspect-[4/5] overflow-hidden bg-blue-100">
                   <img src={s.image} alt={t('staffTBD')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>

@@ -21,6 +21,7 @@ const Training = () => {
     if (sortBy === 'asc') result = [...result].sort((a, b) => loc(a.title, language).localeCompare(loc(b.title, language)));
     if (sortBy === 'desc') result = [...result].sort((a, b) => loc(b.title, language).localeCompare(loc(a.title, language)));
     return result;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, typeFilter, sortBy, language]);
 
   return (

@@ -47,10 +47,10 @@ const Events = () => {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-14 text-center">{t('eventsWhatTitle')}</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            {SUMMIT_INFO.highlights.map((h, i) => {
+            {SUMMIT_INFO.highlights.map((h) => {
               const Icon = iconMap[h.icon];
               return (
-                <div key={i} className="p-8 rounded-3xl border-2 border-[#1565C0]/15 hover:border-[#1565C0] hover:shadow-xl transition-all">
+                <div key={h.id} className="p-8 rounded-3xl border-2 border-[#1565C0]/15 hover:border-[#1565C0] hover:shadow-xl transition-all">
                   <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center mb-5">
                     <Icon className="w-7 h-7 text-[#1565C0]" />
                   </div>

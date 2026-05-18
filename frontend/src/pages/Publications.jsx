@@ -80,8 +80,8 @@ const Publications = () => {
               { icon: Users, key: 'pubsBenefit2' },
               { icon: Layers, key: 'pubsBenefit3' },
               { icon: BadgePercent, key: 'pubsBenefit4' },
-            ].map((b, i) => (
-              <div key={i} className="p-7 rounded-2xl bg-blue-50 border border-blue-100 hover:bg-white hover:shadow-lg transition-all">
+            ].map((b) => (
+              <div key={b.key} className="p-7 rounded-2xl bg-blue-50 border border-blue-100 hover:bg-white hover:shadow-lg transition-all">
                 <b.icon className="w-10 h-10 text-[#1565C0] mb-4" strokeWidth={1.5} />
                 <p className="text-gray-800 font-medium leading-relaxed">{t(b.key)}</p>
               </div>

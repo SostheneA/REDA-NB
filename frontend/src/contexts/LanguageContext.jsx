@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 
-const LanguageContext = createContext({ language: 'fr', setLanguage: () => {}, t: (k) => k });
+const LanguageContext = createContext({ language: 'fr', setLanguage: () => {}, toggle: () => {} });
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguageState] = useState(() => {
@@ -14,15 +14,26 @@ export const LanguageProvider = ({ children }) => {
     document.documentElement.lang = language;
   }, [language]);
 
-  const setLanguage = (lang) => {
+  const setLanguage = useCallback((lang) => {
     localStorage.setItem('reda_lang', lang);
     setLanguageState(lang);
-  };
+  }, []);
 
-  const toggle = () => setLanguage(language === 'fr' ? 'en' : 'fr');
+  const toggle = useCallback(() => {
+    setLanguageState((prev) => {
+      const next = prev === 'fr' ? 'en' : 'fr';
+      localStorage.setItem('reda_lang', next);
+      return next;
+    });
+  }, []);
+
+  const value = useMemo(
+    () => ({ language, setLanguage, toggle }),
+    [language, setLanguage, toggle]
+  );
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggle }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

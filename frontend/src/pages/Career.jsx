@@ -25,8 +25,8 @@ const Career = () => {
 
       <section className="py-20 lg:py-28 bg-white">
         <div className="max-w-[1100px] mx-auto px-6 lg:px-10 space-y-6">
-          {JOBS.map((j, i) => (
-            <article key={i} className="group p-7 lg:p-10 rounded-3xl border-2 border-[#1565C0]/15 hover:border-[#1565C0] hover:shadow-xl transition-all flex flex-col lg:flex-row lg:items-center gap-6">
+          {JOBS.map((j) => (
+            <article key={j.id} className="group p-7 lg:p-10 rounded-3xl border-2 border-[#1565C0]/15 hover:border-[#1565C0] hover:shadow-xl transition-all flex flex-col lg:flex-row lg:items-center gap-6">
               <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center flex-shrink-0">
                 <Briefcase className="w-7 h-7 text-[#1565C0]" />
               </div>

@@ -16,14 +16,17 @@ export const NAV_KEYS = [
 
 export const HERO_SLIDES = [
   {
+    id: 'slide1',
     image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1920&q=80',
     titleKey: 'hero1Title', subKey: 'hero1Sub', descKey: 'hero1Desc', ctaKey: 'hero1Cta', ctaLink: '/about',
   },
   {
+    id: 'slide2',
     image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&q=80',
     titleKey: 'hero2Title', subKey: 'hero2Sub', descKey: 'hero2Desc', ctaKey: 'hero2Cta', ctaLink: '/events',
   },
   {
+    id: 'slide3',
     image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1920&q=80',
     titleKey: 'hero3Title', subKey: 'hero3Sub', descKey: 'hero3Desc', ctaKey: 'hero3Cta', ctaLink: '/membership',
   },
@@ -106,6 +109,7 @@ export const ARTICLE_CATEGORY_MAP = {
 
 export const MEMBERSHIP_OPTIONS = [
   {
+    id: 'mem-supporter',
     title: { fr: 'Membre Sympathisant', en: 'Supporting Member' },
     price: '50',
     description: { fr: 'Soutenez la mission du REDA-NB et restez informé grâce à des mises à jour régulières.', en: 'Support REDA-NB’s mission and stay informed through regular updates.' },
@@ -116,6 +120,7 @@ export const MEMBERSHIP_OPTIONS = [
     ],
   },
   {
+    id: 'mem-individual',
     title: { fr: 'Entrepreneur Individuel', en: 'Individual Entrepreneur' },
     price: '150',
     description: { fr: 'Pour les entrepreneurs en démarrage : outils, ressources et réseautage adaptés.', en: 'For startup entrepreneurs: tailored tools, resources and networking.' },
@@ -127,6 +132,7 @@ export const MEMBERSHIP_OPTIONS = [
     ],
   },
   {
+    id: 'mem-sme',
     title: { fr: 'PME Établie', en: 'Established SME' },
     price: '350',
     description: { fr: "Boostez votre visibilité, participez aux jumelages et bénéficiez d'un accompagnement personnalisé.", en: 'Boost your visibility, take part in twinning, and benefit from personalized support.' },
@@ -139,6 +145,7 @@ export const MEMBERSHIP_OPTIONS = [
     popular: true,
   },
   {
+    id: 'mem-large',
     title: { fr: 'Grande Entreprise', en: 'Large Enterprise' },
     price: '750',
     description: { fr: 'Accès prioritaire aux initiatives stratégiques, visibilité accrue et partenariats internationaux.', en: 'Priority access to strategic initiatives, enhanced visibility, and international partnerships.' },
@@ -150,6 +157,7 @@ export const MEMBERSHIP_OPTIONS = [
     ],
   },
   {
+    id: 'mem-institutional',
     title: { fr: 'Partenaire Institutionnel', en: 'Institutional Partner' },
     price: '500',
     description: { fr: "Pour les organismes, institutions et partenaires de l'écosystème entrepreneurial.", en: 'For organizations, institutions and partners in the entrepreneurial ecosystem.' },
@@ -161,6 +169,7 @@ export const MEMBERSHIP_OPTIONS = [
     ],
   },
   {
+    id: 'mem-student',
     title: { fr: 'Étudiant·e', en: 'Student' },
     price: '25',
     description: { fr: 'Tarif réduit, accès aux événements et ressources du REDA-NB pour les futurs entrepreneurs.', en: 'Reduced rate, access to REDA-NB events and resources for future entrepreneurs.' },
@@ -175,21 +184,25 @@ export const MEMBERSHIP_OPTIONS = [
 
 export const TESTIMONIALS = [
   {
+    id: 'testi1',
     quote: { fr: "Grâce au REDA-NB, j'ai pu nouer des partenariats solides avec des entrepreneurs du Sénégal et du Cameroun qui ont transformé mon entreprise.", en: "Thanks to REDA-NB, I built strong partnerships with entrepreneurs from Senegal and Cameroon that transformed my business." },
     name: 'Jean-Baptiste K.',
     role: { fr: 'Fondateur, services-conseils, Moncton', en: 'Founder, consulting services, Moncton' },
   },
   {
+    id: 'testi2',
     quote: { fr: "Le réseau m'a permis d'accéder à des opportunités de financement et de mentorat que je n'aurais jamais trouvées seule.", en: "The network gave me access to funding and mentoring opportunities I would never have found alone." },
     name: 'Aïcha D.',
     role: { fr: 'Restauratrice, Tracadie', en: 'Restaurateur, Tracadie' },
   },
   {
+    id: 'testi3',
     quote: { fr: "Le sentiment d'appartenance fait toute la différence. Au REDA-NB, je trouve une communauté qui comprend ma réalité.", en: "The sense of belonging makes all the difference. At REDA-NB, I find a community that understands my reality." },
     name: 'Mariam B.',
     role: { fr: 'Consultante en TI, Fredericton', en: 'IT Consultant, Fredericton' },
   },
   {
+    id: 'testi4',
     quote: { fr: "Les jumelages d'affaires entre le NB et l'Afrique ouvrent des marchés que je n'imaginais pas possibles.", en: 'Business twinning between NB and Africa opens markets I never imagined possible.' },
     name: 'Émile T.',
     role: { fr: 'Importateur-exportateur, Saint John', en: 'Importer-exporter, Saint John' },
@@ -288,12 +301,12 @@ export const TRAININGS = [
 ];
 
 export const STAFF = [
-  { name: 'À déterminer', roleKey: 'staffPres', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80' },
-  { name: 'À déterminer', roleKey: 'staffVP', image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80' },
-  { name: 'À déterminer', roleKey: 'staffSec', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80' },
-  { name: 'À déterminer', roleKey: 'staffTreas', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80' },
-  { name: 'À déterminer', roleKey: 'staffProg', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80' },
-  { name: 'À déterminer', roleKey: 'staffComm', image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80' },
+  { id: 'staff-pres', name: 'À déterminer', roleKey: 'staffPres', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80' },
+  { id: 'staff-vp', name: 'À déterminer', roleKey: 'staffVP', image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80' },
+  { id: 'staff-sec', name: 'À déterminer', roleKey: 'staffSec', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80' },
+  { id: 'staff-treas', name: 'À déterminer', roleKey: 'staffTreas', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80' },
+  { id: 'staff-prog', name: 'À déterminer', roleKey: 'staffProg', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80' },
+  { id: 'staff-comm', name: 'À déterminer', roleKey: 'staffComm', image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80' },
 ];
 
 export const STAFF_ROLES = {
@@ -310,26 +323,29 @@ export const SUMMIT_INFO = {
   venue: { fr: 'Centre des congrès de Tracadie', en: 'Tracadie Convention Centre' },
   dates: { fr: '10 au 12 octobre 2026', en: 'October 10-12, 2026' },
   highlights: [
-    { icon: 'Users', titleKey: 'highlightConnect', descKey: 'highlightConnectD' },
-    { icon: 'Lightbulb', titleKey: 'highlightLearn', descKey: 'highlightLearnD' },
-    { icon: 'Trophy', titleKey: 'highlightCelebrate', descKey: 'highlightCelebrateD' },
+    { id: 'h-connect', icon: 'Users', titleKey: 'highlightConnect', descKey: 'highlightConnectD' },
+    { id: 'h-learn', icon: 'Lightbulb', titleKey: 'highlightLearn', descKey: 'highlightLearnD' },
+    { id: 'h-celebrate', icon: 'Trophy', titleKey: 'highlightCelebrate', descKey: 'highlightCelebrateD' },
   ],
 };
 
 export const JOBS = [
   {
+    id: 'job-training-coord',
     title: { fr: 'Coordonnateur(trice) de la formation', en: 'Training Coordinator' },
     type: { fr: 'Temps plein', en: 'Full-time' },
     location: { fr: 'Tracadie, NB', en: 'Tracadie, NB' },
     desc: { fr: "Rejoignez notre équipe pour soutenir et coordonner les initiatives de formation destinées aux entrepreneurs de la diaspora.", en: 'Join our team to support and coordinate training initiatives for diaspora entrepreneurs.' },
   },
   {
+    id: 'job-comms-coord',
     title: { fr: 'Coordonnateur(trice) des communications', en: 'Communications Coordinator' },
     type: { fr: 'Temps plein', en: 'Full-time' },
     location: { fr: 'Tracadie, NB / Hybride', en: 'Tracadie, NB / Hybrid' },
     desc: { fr: "Contribuez à la stratégie de communication et au rayonnement du REDA-NB.", en: "Contribute to REDA-NB's communication strategy and outreach." },
   },
   {
+    id: 'job-marketing-intern',
     title: { fr: 'Stagiaire en marketing numérique', en: 'Digital Marketing Intern' },
     type: { fr: 'Stage', en: 'Internship' },
     location: { fr: 'Hybride / Été 2026', en: 'Hybrid / Summer 2026' },

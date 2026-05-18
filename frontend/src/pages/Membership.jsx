@@ -70,7 +70,7 @@ const Membership = () => {
             <Quote className="w-14 h-14 text-[#1565C0]/20 mb-4" />
             <p className="text-xl md:text-2xl text-gray-800 leading-relaxed mb-8 italic">« {loc(TESTIMONIALS[tIdx].quote, language)} »</p>
             <div className="flex items-center gap-1 mb-3">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-[#D4A017] text-[#D4A017]" />)}
+              {[1,2,3,4,5].map(n => <Star key={`star-${n}`} className="w-5 h-5 fill-[#D4A017] text-[#D4A017]" />)}
             </div>
             <p className="font-bold text-gray-900">{TESTIMONIALS[tIdx].name}</p>
             <p className="text-gray-600 text-sm">{loc(TESTIMONIALS[tIdx].role, language)}</p>
@@ -80,8 +80,8 @@ const Membership = () => {
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <div className="flex gap-1.5">
-                {TESTIMONIALS.map((_, i) => (
-                  <button key={i} onClick={() => setTIdx(i)} className={`h-2 rounded-full transition-all ${i === tIdx ? 'w-8 bg-[#1565C0]' : 'w-2 bg-[#1565C0]/30'}`} />
+                {TESTIMONIALS.map((te, i) => (
+                  <button key={te.id} onClick={() => setTIdx(i)} className={`h-2 rounded-full transition-all ${i === tIdx ? 'w-8 bg-[#1565C0]' : 'w-2 bg-[#1565C0]/30'}`} />
                 ))}
               </div>
               <button onClick={() => setTIdx((tIdx + 1) % TESTIMONIALS.length)} className="w-11 h-11 rounded-full border border-[#1565C0] text-[#1565C0] flex items-center justify-center hover:bg-[#1565C0] hover:text-white transition-colors">
@@ -101,8 +101,8 @@ const Membership = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {MEMBERSHIP_OPTIONS.map((opt, i) => (
-              <div key={i} className={`relative p-8 rounded-3xl border-2 transition-all hover:shadow-xl ${opt.popular ? 'border-[#D4A017] bg-gradient-to-br from-[#1565C0] to-[#0d4a9e] text-white shadow-xl scale-[1.02]' : 'border-[#1565C0]/15 bg-white hover:border-[#1565C0]/50'}`}>
+            {MEMBERSHIP_OPTIONS.map((opt) => (
+              <div key={opt.id} className={`relative p-8 rounded-3xl border-2 transition-all hover:shadow-xl ${opt.popular ? 'border-[#D4A017] bg-gradient-to-br from-[#1565C0] to-[#0d4a9e] text-white shadow-xl scale-[1.02]' : 'border-[#1565C0]/15 bg-white hover:border-[#1565C0]/50'}`}>
                 {opt.popular && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#D4A017] text-[#1A1A1A] text-xs font-bold uppercase tracking-wider">{t('popular')}</span>
                 )}
@@ -114,7 +114,7 @@ const Membership = () => {
                 <p className={`text-sm leading-relaxed mb-6 min-h-[60px] ${opt.popular ? 'text-white/90' : 'text-gray-600'}`}>{loc(opt.description, language)}</p>
                 <ul className="space-y-2.5 mb-7">
                   {opt.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm">
+                    <li key={`${opt.id}-f-${j}`} className="flex items-start gap-2 text-sm">
                       <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${opt.popular ? 'text-[#D4A017]' : 'text-[#1565C0]'}`} strokeWidth={3} />
                       <span className={opt.popular ? 'text-white/95' : 'text-gray-700'}>{loc(f, language)}</span>
                     </li>
