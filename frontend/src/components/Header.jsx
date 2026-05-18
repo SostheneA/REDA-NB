@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Globe, ChevronDown, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../mock/data';
 
-const LOGO_URL = 'https://customer-assets.emergentagent.com/job_reda-nb-preview/artifacts/14z5g1on_Picture1.png';
+const LOGO_URL = 'https://customer-assets.emergentagent.com/job_tianb-preview/artifacts/9q0s5n3s_Picture1.png';
 
 const Header = () => {
   const location = useLocation();
@@ -38,7 +38,7 @@ const Header = () => {
       <div className="bg-white border-b-4 border-[#1565C0] shadow-sm">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-3 flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-3 shrink-0">
-            <img src={LOGO_URL} alt="REDA-NB" className="h-14 lg:h-16 w-auto object-contain" />
+            <img src={LOGO_URL} alt="REDA-NB · Réseau des Entrepreneurs de la Diaspora Africaine du Nouveau-Brunswick" className="h-16 lg:h-20 w-auto object-contain" />
           </Link>
 
           {/* Desktop nav */}

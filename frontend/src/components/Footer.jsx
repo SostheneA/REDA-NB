@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Linkedin, Instagram, Facebook, MapPin, Mail, Phone } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
 
-const LOGO_URL = 'https://customer-assets.emergentagent.com/job_reda-nb-preview/artifacts/14z5g1on_Picture1.png';
+const LOGO_URL = 'https://customer-assets.emergentagent.com/job_tianb-preview/artifacts/9q0s5n3s_Picture1.png';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
@@ -24,8 +24,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div>
-            <Link to="/" className="inline-block mb-5 bg-white rounded-xl p-3">
-              <img src={LOGO_URL} alt="REDA-NB" className="h-16 w-auto object-contain" />
+            <Link to="/" className="inline-block mb-5 bg-white rounded-2xl p-4 shadow-lg hover:shadow-xl transition-shadow">
+              <img src={LOGO_URL} alt="REDA-NB · Réseau des Entrepreneurs de la Diaspora Africaine du Nouveau-Brunswick" className="h-20 w-auto object-contain" />
             </Link>
             <p className="text-sm text-white/85 leading-relaxed mb-5">
               Réseau des Entrepreneurs de la Diaspora Africaine du Nouveau-Brunswick.
