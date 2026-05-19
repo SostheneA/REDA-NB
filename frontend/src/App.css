@@ -6,6 +6,20 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Hide platform badge */
+#emergent-badge,
+a[href*="emergent.sh"][id*="badge"],
+a[href*="emergent-badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -15,6 +29,6 @@ html {
 
 /* Selection */
 ::selection {
-  background-color: #7e23a7;
+  background-color: #1565C0;
   color: white;
 }
